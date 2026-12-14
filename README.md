@@ -134,7 +134,8 @@ These are the things the model does not see, or that the testing cannot show yet
 12. **No automated pass/fail tests.** `test_sim.mjs` prints numbers for a human to check.
 13. **Language.** The web interface, code comments and the original lab notes in `validacion/*.md` are in Spanish.
     The README, VALIDATION and ATTRIBUTIONS files are in English.
-14. **Free weather API.** The demo uses the free Open-Meteo API, which is for non-commercial use only.
+14. **Free weather API.** The demo uses the free Open-Meteo API, which is for non-commercial use only. If this
+    project is ever run with paid funding or by a company, check with Open-Meteo whether a paid plan is needed.
 
 ## How this was built
 
@@ -168,7 +169,13 @@ validacion/*.md       original lab notes (Spanish)
   information" (ERA5); EU-DEM ("Produced using Copernicus data and information funded by the European Union - EU-DEM
   layers") via Terrarium/Tilezen elevation tiles; Esri Sentinel-2 Land Cover (Impact Observatory, Microsoft, Esri);
   Esri World Imagery and © OpenStreetMap contributors basemaps; NASA LANCE FIRMS; Generalitat de Catalunya fire
-  perimeters; Servei Meteorològic de Catalunya.
+  perimeters and Servei Meteorològic de Catalunya (both under the Llicència oberta d'ús d'informació - Catalunya:
+  cite the source and the date of last update, do not alter the content); GBIF.org occurrence records (CC0 / CC BY
+  shown; licence per record).
+- Third-party data stored in this repository: Open-Meteo hourly weather in `validacion/datos/*_meta.json`;
+  derived elevation and fuel grids (`*_elev.f32`, `*_fuel.u8`); one-fire perimeter extracts (`*.geojson`); a FIRMS
+  subset (`validacion/datos/raw/firms/`); GBIF snapshots (`data/gbif/`). Raw Meteocat, GFS, UKMO and ERA5 series are
+  not stored. The changes made to them are listed at the top of ATTRIBUTIONS.md.
 
 ## Printable terrain model
 

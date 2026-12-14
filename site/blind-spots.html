@@ -68,7 +68,7 @@
         <dt><span class="pk pk-in">Interpreted</span></dt>
         <dd>The official perimeter: drawn by people after the fire from field and image evidence. The pixel squares, the mapping of land cover to fuel types, the ignition point (snapped inside the final perimeter, so it uses the answer) and the agreement map are also interpretation choices made for this demo.</dd>
         <dt><span class="pk pk-si">Situated knowledge</span></dt>
-        <dd>Species records (GBIF) sit between measured and situated: each is a person, a recorder or a collection saying “this species was here on this day”, with very uneven effort. What residents, shepherds, farmers or volunteers saw on the ground. <b>This demo contains none.</b> The annotation layer only shows an invented example of the format.</dd>
+        <dd>Species records (GBIF) sit between measured and situated: each is a person, a recorder or a collection saying “this species was here on this day”, with very uneven effort. Situated knowledge in the full sense, what residents, shepherds, farmers or volunteers saw on the ground, is <b>not in this demo at all</b>: the annotation layer only shows an invented example of the format.</dd>
         <dt><span class="pk pk-sp">Speculative</span></dt>
         <dd>Anything about what <em>would</em> happen in another fire. The model has no firefighting and no spotting, one wind for the whole area, and was tested on 10 fires in one region. Treat any forward-looking reading as speculation.</dd>
       </dl>
@@ -78,11 +78,11 @@
       <h2>Data and credits</h2>
       <ul>
         <li>Basemaps: Esri World Imagery (Source: Esri, Maxar, Earthstar Geographics, and the GIS User Community); © <a href="https://www.openstreetmap.org/copyright">OpenStreetMap contributors</a> (ODbL).</li>
-        <li>Fire perimeters: Generalitat de Catalunya, Departament d'Agricultura (official burned-area perimeters).</li>
-        <li>Active fire data: “We acknowledge the use of data and imagery from LANCE FIRMS operated by NASA's Earth Science Data and Information System (ESDIS) with funding provided by NASA Headquarters.”</li>
+        <li>Fire perimeters: Generalitat de Catalunya, Departament d'Agricultura (official burned-area perimeters, reprojected to WGS84). Llicència oberta d'ús d'informació - Catalunya.</li>
+        <li>Active fire data: “We acknowledge the use of data and imagery from LANCE FIRMS operated by NASA's Earth Science Data and Information System (ESDIS) with funding provided by NASA Headquarters.” <a href="https://www.earthdata.nasa.gov/data/projects/lance/disclaimer">NASA LANCE disclaimer</a>.</li>
         <li>Elevation: Terrarium tiles (Mapzen/Tilezen on AWS Open Data), including EU-DEM: “Produced using Copernicus data and information funded by the European Union - EU-DEM layers”, and SRTM.</li>
-        <li>Land cover: Esri Land Cover, Sentinel-2 10 m, © Impact Observatory, Microsoft and Esri (contains modified Copernicus Sentinel data).</li>
-        <li>Weather: <a href="https://open-meteo.com/">Open-Meteo</a> (CC BY 4.0), historical forecast API.</li>
+        <li>Land cover: Esri Land Cover, Sentinel-2 10 m, © Impact Observatory, Microsoft and Esri (contains modified Copernicus Sentinel data). Licensed CC BY 4.0; classes resampled and mapped to fuel types.</li>
+        <li>Weather: <a href="https://open-meteo.com/">Open-Meteo</a> (<a href="https://creativecommons.org/licenses/by/4.0/">CC BY 4.0</a>; resampled to the model grid), historical forecast API.</li>
         <li>ERA5 (used in the repository's wind-source comparison, not on this page): “Contains modified Copernicus Climate Change Service information [2022].”</li>
         <li>Species records: GBIF.org occurrence data, retrieved through the public API on <span id="bioFetched"></span>; each record keeps its publisher's licence (CC0 1.0 or CC BY 4.0 shown; CC BY-NC 4.0 records counted only). Datasets are listed in the species section and in <code>data/gbif/</code>.</li>
         <li>Map library: Leaflet (BSD-2-Clause). Full list and licence notes: <a href="../ATTRIBUTIONS.md">ATTRIBUTIONS.md</a>.</li>

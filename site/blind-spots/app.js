@@ -158,9 +158,9 @@
 
   function panel(fire, snap) {
     $("fireInfo").innerHTML = `${fire.date}, start ${fire.start.slice(11)} local time. Role in validation: <b>${fire.role}</b>. Official final perimeter: <b>${fmt(fire.officialHa)} ha</b>. Ignition: ${fire.ignNote}.`;
-    $("snapInfo").innerHTML = `<b>${snap.local}</b> local (CEST), ${snap.h} h after start: ${snap.why}. VIIRS detections up to this time: <b>${snap.viirsUsed}</b> from ${snap.passesUsed.length} overpass${snap.passesUsed.length === 1 ? "" : "es"}.`;
+    $("snapInfo").innerHTML = `<b>${snap.local}</b> local (CEST), ${snap.h} h after start (${snap.why}). VIIRS detections up to this time: <b>${snap.viirsUsed}</b> from ${snap.passesUsed.length} overpass${snap.passesUsed.length === 1 ? "" : "es"}.`;
     const order = [7, 5, 3, 6, 1, 2, 4];
-    const dots = (k) => `${k & 1 ? "O" : "·"}${k & 2 ? "S" : "·"}${k & 4 ? "M" : "·"}`;
+    const dots = (k) => [k & 1 ? "O" : "·", k & 2 ? "S" : "·", k & 4 ? "M" : "·"].join("\u2009");
     $("agreeTbl").innerHTML = order.map((k) => `<tr><td><i style="background:${CLS[k].c}"></i>${CLS[k].t}</td><td class="dots">${dots(k)}</td><td class="n">${fmt(snap.combos[k])} ha</td></tr>`).join("");
     const a = snap.areas;
     $("totals").innerHTML = `<div>Official<b>${fmt(a.official)} ha</b></div><div>Satellite pixels<b>${fmt(a.satellite)} ha</b></div><div>Model<b>${fmt(a.model)} ha</b></div>`;

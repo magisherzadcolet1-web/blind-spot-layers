@@ -63,6 +63,7 @@ main{position:relative}
   .app{grid-template-columns:1fr;grid-template-rows:58vh auto}
   main{order:-1;height:58vh}
   aside{border-right:0}
+  .leaflet-container .leaflet-control-attribution{font-size:9px;line-height:1.25}
 }
 .sw-bio{background:conic-gradient(#f2b705 0 25%,#22a052 0 50%,#b5651d 0 75%,#2b8cbe 0);border-radius:50%}
 .caption{font-size:13px;margin:0 0 8px;padding:7px 9px;border-left:3px solid var(--accent);background:var(--chip);border-radius:0 6px 6px 0}
