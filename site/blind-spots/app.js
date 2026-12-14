@@ -26,6 +26,16 @@
   L.control.layers({ "Satellite imagery (Esri)": esri, "OpenStreetMap": osm }, null, { position: "topright" }).addTo(map);
   L.control.scale({ imperial: false }).addTo(map);
   map.attributionControl.addAttribution("Perimeters: Generalitat de Catalunya | Hotspots: NASA LANCE FIRMS | Model inputs: EU-DEM, Esri Land Cover, Open-Meteo (see credits)");
+  // Narrow screens (<=480 px, see style.css): the attribution is collapsed behind an "i" button so it does not cover the
+  // scale bar. The full credits stay one tap away and in the "Data and credits" section of the page.
+  const attrEl = map.attributionControl.getContainer();
+  const AttrToggle = L.Control.extend({ options: { position: "bottomright" }, onAdd() {
+    const b = L.DomUtil.create("button", "bsl-attr-btn"); b.type = "button"; b.textContent = "i";
+    b.title = "Map credits"; b.setAttribute("aria-label", "Show map credits"); b.setAttribute("aria-expanded", "false");
+    L.DomEvent.disableClickPropagation(b);
+    L.DomEvent.on(b, "click", () => { const open = attrEl.classList.toggle("bsl-open"); b.setAttribute("aria-expanded", String(open)); b.setAttribute("aria-label", open ? "Hide map credits" : "Show map credits"); });
+    return b; } });
+  new AttrToggle().addTo(map);
 
   const groups = { off: L.layerGroup(), sat: L.layerGroup(), mod: L.layerGroup(), ann: L.layerGroup(), dis: L.layerGroup(), bio: L.layerGroup() };
   let fi = 0, si = 0, bp = 2; // bp: species period 0 = before, 1 = after, 2 = both
@@ -73,8 +83,8 @@
     const trunc = Object.entries(S.truncated).filter(([, n]) => n).map(([p, n]) => `${p}: first ${fmt(S.cap)} of ${fmt(n)}`);
     $("bioNote").innerHTML = `Before = ${S.periods.before}; after = ${S.periods.after} (fire on ${S.fireDate}). The periods are not the same length and recording effort changes over time (more app users every year), so compare inside with the ring, not before with after alone. Zero cells are shaded. Ring = 0–2 km outside the official perimeter (light band on the map).
       ${trunc.length ? `<b>Partial counts:</b> GBIF has more records in this area than were downloaded for the demo (${trunc.join("; ")}, in GBIF's default order, not random), so the numbers are a lower bound. ` : "Counts are complete for this area and period. "}
-      Only CC0 and CC BY records are used. <b>${fmt(S.ncTotal)} CC BY-NC records</b> in the same search box are left out of map and table because their non-commercial licence may not fit every reuse of this page. Map: ${fmt(S.points.length)} dots${S.points.length < S.totalPoints ? ` (largest of ${fmt(S.totalPoints)})` : ""}; records within about 30 m are merged into one dot. Fetched ${S.fetched}.`;
-    $("bioDs").innerHTML = `<ul>${S.datasets.map((d) => `<li>${esc(d.title)} — ${esc(d.publisher || "publisher not given")} · ${d.licence} · ${fmt(d.records)}</li>`).join("")}</ul>${S.otherDatasets ? `<p>…and ${S.otherDatasets} more datasets; full list with record counts in <code>data/gbif/${S.id}.json</code>.</p>` : ""}`;
+      Only CC0 and CC BY records were downloaded and are used. CC BY-NC records were <b>excluded</b>: they are not downloaded, not stored in the repository and not shown (GBIF lists ${fmt(S.ncTotal)} of them in the same search box). Map: ${fmt(S.points.length)} dots${S.points.length < S.totalPoints ? ` (largest of ${fmt(S.totalPoints)})` : ""}; records within about 30 m are merged into one dot. Fetched ${S.fetched}.`;
+    $("bioDs").innerHTML = `<ul>${S.datasets.map((d) => `<li>${esc(d.title)} — ${esc(d.publisher || "publisher not given")} · ${d.licence} · ${fmt(d.records)}</li>`).join("")}</ul><p>Licence shown is the dataset's. Every record used here carries its own CC0 or CC BY licence, also those from datasets marked CC BY-NC.</p>${S.otherDatasets ? `<p>…and ${S.otherDatasets} more datasets; full list with record counts in <code>data/gbif/${S.id}.json</code>.</p>` : ""}`;
     $("bioFetched").textContent = S.fetched;
   }
 

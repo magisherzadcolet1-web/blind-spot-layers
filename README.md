@@ -95,7 +95,7 @@ fire, with a count table. Absence of records is not absence of species: the laye
 observations. The GBIF snapshot (query URLs, fetch date, licence per record, dataset list) is stored in `data/gbif/`;
 `npm run species-data` re-fetches it from the public GBIF API (no key, a few minutes) and
 `node validacion/tools/gbif_species.mjs --offline` rebuilds `site/blind-spots/species.js` from the stored snapshot.
-Only CC0 and CC BY records are shown; CC BY-NC records are counted in the snapshot but not displayed. Serve the repository root with any static server and open
+Only CC0 and CC BY records were downloaded and are shown; CC BY-NC records were excluded (not downloaded, not stored; only GBIF's licence count for the search box is kept). Serve the repository root with any static server and open
 `/site/blind-spots.html` (the links to VALIDATION.md and ATTRIBUTIONS.md are relative to the root). It needs internet
 only for the basemap tiles and Leaflet.
 
@@ -171,7 +171,7 @@ validacion/*.md       original lab notes (Spanish)
   Esri World Imagery and © OpenStreetMap contributors basemaps; NASA LANCE FIRMS; Generalitat de Catalunya fire
   perimeters and Servei Meteorològic de Catalunya (both under the Llicència oberta d'ús d'informació - Catalunya:
   cite the source and the date of last update, do not alter the content); GBIF.org occurrence records (CC0 / CC BY
-  shown; licence per record).
+  only; CC BY-NC records excluded; licence per record).
 - Third-party data stored in this repository: Open-Meteo hourly weather in `validacion/datos/*_meta.json`;
   derived elevation and fuel grids (`*_elev.f32`, `*_fuel.u8`); one-fire perimeter extracts (`*.geojson`); a FIRMS
   subset (`validacion/datos/raw/firms/`); GBIF snapshots (`data/gbif/`). Raw Meteocat, GFS, UKMO and ERA5 series are

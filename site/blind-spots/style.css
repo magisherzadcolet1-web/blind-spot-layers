@@ -82,3 +82,9 @@ table.bio tr.tot td{font-weight:700}
 table.bio tr.dens td{color:var(--muted);font-size:11px}
 details summary{cursor:pointer;color:var(--muted)}
 details ul{padding-left:16px;margin:4px 0}
+.bsl-attr-btn{display:none}
+@media (max-width:480px){
+  .leaflet-container .leaflet-control-attribution:not(.bsl-open){display:none}
+  .leaflet-container .leaflet-control-attribution.bsl-open{max-width:calc(100vw - 20px)}
+  .leaflet-container .bsl-attr-btn{display:block;width:26px;height:26px;padding:0;border:0;border-radius:50%;background:rgba(255,255,255,.9);color:#1d1a16;font:italic 700 14px/26px Georgia,serif;cursor:pointer;box-shadow:0 1px 4px rgba(0,0,0,.35)}
+}

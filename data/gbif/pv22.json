@@ -8,7 +8,7 @@
  "fetched": "2026-12-14T16:56:08.431Z",
  "source": "GBIF.org occurrence search API (public, no key): https://techdocs.gbif.org/en/openapi/v1/occurrence",
  "citation": "GBIF.org (2026-12-14) GBIF Occurrence Search, records retrieved through the API with the queries below. https://www.gbif.org",
- "licenceNote": "Licences are set per dataset/record by the publishers: CC0 1.0, CC BY 4.0 or CC BY-NC 4.0. Only CC0 and CC BY records were downloaded (license filter in the queries); CC BY-NC records are only counted (boxCounts.*.licences) and never shown. Each stored record keeps its 'license'. Credit the datasets in 'datasets' (top ones by record count; 'otherDatasets' = how many more).",
+ "licenceNote": "Licences are set per dataset/record by the publishers: CC0 1.0, CC BY 4.0 or CC BY-NC 4.0. Only CC0 and CC BY records were downloaded (license filter in the queries); CC BY-NC records were excluded: none is stored here or shown, only GBIF's licence count for the search box is kept (boxCounts.*.licences). Each stored record keeps its 'license'. Credit the datasets in 'datasets' (top ones by record count; 'otherDatasets' = how many more).",
  "method": "Bounding box of the official perimeter grown by 2000 m, one query per period, at most 3000 CC0/CC BY records per period in GBIF's default order (not random). Records are classified locally: inside = within the full official perimeter (even-odd over all rings); ring = outside it and at most 2000 m from its edge; others dropped.",
  "bbox": {
   "south": 41.66203,
