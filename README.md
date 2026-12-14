@@ -89,7 +89,13 @@ Not included, and how to get them:
 Corbera d'Ebre 2022, the official final perimeter, VIIRS satellite detections and the model output at the same hour,
 with an agreement map, the areas of each agree/disagree combination, a provenance panel and one clearly labelled
 *fictional* example annotation. Its data (`site/blind-spots/data.js`) are computed by
-`validacion/tools/blind_spots_export.mjs`. Serve the repository root with any static server and open
+`validacion/tools/blind_spots_export.mjs`. A fifth layer shows small species records from GBIF (insects, plants,
+fungi and lichens, birds, other) inside each official perimeter and in a ring 0-2 km outside it, before and after the
+fire, with a count table. Absence of records is not absence of species: the layer shows where nobody has published
+observations. The GBIF snapshot (query URLs, fetch date, licence per record, dataset list) is stored in `data/gbif/`;
+`npm run species-data` re-fetches it from the public GBIF API (no key, a few minutes) and
+`node validacion/tools/gbif_species.mjs --offline` rebuilds `site/blind-spots/species.js` from the stored snapshot.
+Only CC0 and CC BY records are shown; CC BY-NC records are counted in the snapshot but not displayed. Serve the repository root with any static server and open
 `/site/blind-spots.html` (the links to VALIDATION.md and ATTRIBUTIONS.md are relative to the root). It needs internet
 only for the basemap tiles and Leaflet.
 

@@ -64,3 +64,20 @@ main{position:relative}
   main{order:-1;height:58vh}
   aside{border-right:0}
 }
+.sw-bio{background:conic-gradient(#f2b705 0 25%,#22a052 0 50%,#b5651d 0 75%,#2b8cbe 0);border-radius:50%}
+.caption{font-size:13px;margin:0 0 8px;padding:7px 9px;border-left:3px solid var(--accent);background:var(--chip);border-radius:0 6px 6px 0}
+.bio-legend{display:flex;flex-wrap:wrap;gap:4px 10px;font-size:11.5px;color:var(--muted);margin:8px 0 4px}
+.bio-legend i,table.bio i{display:inline-block;width:10px;height:10px;border-radius:50%;margin-right:5px;vertical-align:-1px}
+.bio-legend i.hollow{border:2px solid var(--muted);background:transparent}
+.bio-legend i.filled{background:var(--muted);border:1px solid #fff}
+table.bio{width:100%;border-collapse:collapse;font-size:12px;margin-top:6px}
+table.bio th{font-weight:600;font-size:11px;color:var(--muted);padding:2px 3px;border-bottom:1px solid var(--line);text-align:right}
+table.bio th:first-child{text-align:left}
+table.bio th small{font-weight:400}
+table.bio td{padding:3px;border-bottom:1px solid var(--line)}
+table.bio td.n{text-align:right;font-variant-numeric:tabular-nums}
+table.bio td.zero{background:color-mix(in srgb,var(--accent) 14%,transparent);color:var(--muted)}
+table.bio tr.tot td{font-weight:700}
+table.bio tr.dens td{color:var(--muted);font-size:11px}
+details summary{cursor:pointer;color:var(--muted)}
+details ul{padding-left:16px;margin:4px 0}

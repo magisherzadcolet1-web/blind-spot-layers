@@ -18,7 +18,7 @@
   <aside>
     <header>
       <h1>Blind Spot Layers</h1>
-      <p class="sub">Three ways of “seeing” the same fire, shown on top of each other, so that where they disagree is visible.</p>
+      <p class="sub">Three ways of “seeing” the same fire, shown on top of each other, so that where they disagree is visible. A fourth view shows who has looked at the small species living there.</p>
     </header>
 
     <section>
@@ -36,6 +36,7 @@
       <label class="lyr"><input type="checkbox" id="L_sat" checked><i class="sw sw-sat"></i><span><b>Satellite hotspots (NASA FIRMS, VIIRS)</b><br><small>Each VIIRS detection means heat <em>somewhere inside</em> a pixel of about 375 m. It is not a burned-area map. Squares show the pixel footprint (approximate, not rotated); dots are pixel centres. Detections up to the selected time.</small></span></label>
       <label class="lyr"><input type="checkbox" id="L_mod" checked><i class="sw sw-mod"></i><span><b>Model output (same time)</b><br><small>Cells burned by the simulator v0.2.1 (one run, calibrated parameters) by the selected time. White ring = ignition point used.</small></span></label>
       <label class="lyr"><input type="checkbox" id="L_ann" checked><i class="sw sw-ann"></i><span><b>Annotations</b> <span class="tag">DEMO</span><br><small>One invented example note showing the format. <b>Example — not real community data.</b></small></span></label>
+      <label class="lyr"><input type="checkbox" id="L_bio" checked><i class="sw sw-bio"></i><span><b>Small species records (GBIF)</b><br><small>Published observations of insects, plants, fungi and lichens, birds and other life, 2017–2026, inside the official perimeter and in a ring 0–2 km outside it. Filled dots = after the fire, hollow = before. Bigger dot = several records at the same spot.</small></span></label>
       <label class="lyr"><input type="checkbox" id="L_dis"><i class="sw sw-dis"></i><span><b>Agreement map</b><br><small>Colours each 30 m cell by which sources include it (legend below). Hides the three layers above while on.</small></span></label>
     </section>
 
@@ -45,6 +46,16 @@
       <table class="agree" id="agreeTbl"></table>
       <div class="totals" id="totals"></div>
       <p class="small muted" id="agreeNote"></p>
+    </section>
+
+    <section id="bioSec">
+      <h2>Small species records (GBIF)</h2>
+      <p class="caption"><b>Absence of records is not absence of species — it shows where nobody has published observations.</b></p>
+      <div class="seg" id="bioPer"></div>
+      <div class="bio-legend" id="bioLegend"></div>
+      <table class="bio" id="bioTbl"></table>
+      <p class="small muted" id="bioNote"></p>
+      <details class="small"><summary>Datasets and licences</summary><div id="bioDs"></div></details>
     </section>
 
     <section>
@@ -57,7 +68,7 @@
         <dt><span class="pk pk-in">Interpreted</span></dt>
         <dd>The official perimeter: drawn by people after the fire from field and image evidence. The pixel squares, the mapping of land cover to fuel types, the ignition point (snapped inside the final perimeter, so it uses the answer) and the agreement map are also interpretation choices made for this demo.</dd>
         <dt><span class="pk pk-si">Situated knowledge</span></dt>
-        <dd>What residents, shepherds, farmers or volunteers saw on the ground. <b>This demo contains none.</b> The annotation layer only shows an invented example of the format.</dd>
+        <dd>Species records (GBIF) sit between measured and situated: each is a person, a recorder or a collection saying “this species was here on this day”, with very uneven effort. What residents, shepherds, farmers or volunteers saw on the ground. <b>This demo contains none.</b> The annotation layer only shows an invented example of the format.</dd>
         <dt><span class="pk pk-sp">Speculative</span></dt>
         <dd>Anything about what <em>would</em> happen in another fire. The model has no firefighting and no spotting, one wind for the whole area, and was tested on 10 fires in one region. Treat any forward-looking reading as speculation.</dd>
       </dl>
@@ -73,15 +84,17 @@
         <li>Land cover: Esri Land Cover, Sentinel-2 10 m, © Impact Observatory, Microsoft and Esri (contains modified Copernicus Sentinel data).</li>
         <li>Weather: <a href="https://open-meteo.com/">Open-Meteo</a> (CC BY 4.0), historical forecast API.</li>
         <li>ERA5 (used in the repository's wind-source comparison, not on this page): “Contains modified Copernicus Climate Change Service information [2022].”</li>
+        <li>Species records: GBIF.org occurrence data, retrieved through the public API on <span id="bioFetched"></span>; each record keeps its publisher's licence (CC0 1.0 or CC BY 4.0 shown; CC BY-NC 4.0 records counted only). Datasets are listed in the species section and in <code>data/gbif/</code>.</li>
         <li>Map library: Leaflet (BSD-2-Clause). Full list and licence notes: <a href="../ATTRIBUTIONS.md">ATTRIBUTIONS.md</a>.</li>
       </ul>
     </section>
-    <p class="small muted foot">Data for this page are precomputed by <code>validacion/tools/blind_spots_export.mjs</code>. Static page, no server, no API keys.</p>
+    <p class="small muted foot">Data for this page are precomputed by <code>validacion/tools/blind_spots_export.mjs</code> and <code>validacion/tools/gbif_species.mjs</code>. Static page, no server, no API keys.</p>
   </aside>
   <main><div id="map" aria-label="Map"></div></main>
 </div>
 <script src="https://cdnjs.cloudflare.com/ajax/libs/leaflet/1.9.4/leaflet.min.js"></script>
 <script src="blind-spots/data.js"></script>
+<script src="blind-spots/species.js"></script>
 <script src="blind-spots/app.js"></script>
 </body>
 </html>

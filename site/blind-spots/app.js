@@ -27,8 +27,56 @@
   L.control.scale({ imperial: false }).addTo(map);
   map.attributionControl.addAttribution("Perimeters: Generalitat de Catalunya | Hotspots: NASA LANCE FIRMS | Model inputs: EU-DEM, Esri Land Cover, Open-Meteo (see credits)");
 
-  const groups = { off: L.layerGroup(), sat: L.layerGroup(), mod: L.layerGroup(), ann: L.layerGroup(), dis: L.layerGroup() };
-  let fi = 0, si = 0;
+  const groups = { off: L.layerGroup(), sat: L.layerGroup(), mod: L.layerGroup(), ann: L.layerGroup(), dis: L.layerGroup(), bio: L.layerGroup() };
+  let fi = 0, si = 0, bp = 2; // bp: species period 0 = before, 1 = after, 2 = both
+
+  // ---- small species records (GBIF), window.BSL_SPECIES from validacion/tools/gbif_species.mjs
+  const SP = window.BSL_SPECIES;
+  const BIO = {
+    insects: { c: "#f2b705", t: "Insects" },
+    plants: { c: "#22a052", t: "Plants" },
+    fungi: { c: "#b5651d", t: "Fungi and lichens" },
+    birds: { c: "#2b8cbe", t: "Birds" },
+    other: { c: "#c7c7c7", t: "Other (mammals, reptiles, spiders, molluscs…)" },
+  };
+  const bioRenderer = L.canvas({ padding: 0.3 });
+  const esc = (s) => String(s).replace(/[&<>"]/g, (ch) => ({ "&": "&amp;", "<": "&lt;", ">": "&gt;", '"': "&quot;" })[ch]);
+  function drawSpecies(fire) {
+    const S = SP && SP.fires.find((f) => f.id === fire.id); if (!S) return null;
+    if (S.ringMask) { const m = S.ringMask, bin = atob(m.b64), cv = document.createElement("canvas"); cv.width = m.w; cv.height = m.h;
+      const ctx = cv.getContext("2d"), img = ctx.createImageData(m.w, m.h);
+      for (let i = 0; i < m.w * m.h; i++) if (bin.charCodeAt(i)) img.data.set([255, 255, 255, 46], 4 * i);
+      ctx.putImageData(img, 0, 0);
+      L.imageOverlay(cv.toDataURL(), [[m.south, m.west], [m.north, m.east]], { interactive: false }).addTo(groups.bio); }
+    for (const p of S.points) {
+      if (bp !== 2 && p.p !== bp) continue;
+      const col = BIO[p.g].c, r = Math.min(9, 2.6 + 1.6 * Math.log2(p.n));
+      const tip = `<b>${BIO[p.g].t}</b> · ${p.n} record${p.n > 1 ? "s" : ""} (${p.ns} taxon${p.ns > 1 ? "a" : ""})<br>${p.top.map((t) => "<i>" + esc(t) + "</i>").join("<br>")}${p.ns > 3 ? "<br>…" : ""}<br>${p.s ? "Inside the official perimeter" : "Ring 0–2 km outside"} · ${p.p ? "after" : "before"} the fire · ${p.yr}<br><small>Licence: ${p.lic} · source GBIF.org</small>`;
+      L.circleMarker([p.lat, p.lon], { renderer: bioRenderer, radius: r, color: p.p ? "#fff" : col, weight: p.p ? 0.8 : 1.8, fillColor: col, fillOpacity: p.p ? 0.9 : 0.08 })
+        .bindPopup(tip).addTo(groups.bio);
+    }
+    return S;
+  }
+  function speciesPanel(S) {
+    const sec = $("bioSec");
+    if (!S) { sec.hidden = true; return; } sec.hidden = false;
+    buttons($("bioPer"), ["Before", "After", "Both"], bp, (i) => { bp = i; draw(); });
+    $("bioLegend").innerHTML = Object.values(BIO).map((b) => `<span><i style="background:${b.c}"></i>${b.t.replace(/ \(.*/, "")}</span>`).join("") + `<span><i class="hollow"></i>before</span><span><i class="filled"></i>after</span>`;
+    const G = Object.keys(BIO), c = S.counts, tot = (side, p) => G.reduce((a, g) => a + c[g][side][p], 0);
+    const cell = (v, hi) => `<td class="n${hi ? " zero" : ""}">${fmt(v)}</td>`;
+    const dens = (side, p) => (tot(side, p) / S.areaKm2[side]).toFixed(1);
+    $("bioTbl").innerHTML = `<thead><tr><th rowspan="2">Group</th><th colspan="2">Inside perimeter<br><small>${S.areaKm2.inside} km²</small></th><th colspan="2">Ring 0–2 km<br><small>${S.areaKm2.ring} km²</small></th></tr>
+      <tr><th>before</th><th>after</th><th>before</th><th>after</th></tr></thead><tbody>` +
+      G.map((g) => `<tr><td><i style="background:${BIO[g].c}"></i>${BIO[g].t.replace(/ \(.*/, "")}</td>${["inside", "ring"].map((s) => ["before", "after"].map((p) => cell(c[g][s][p], c[g][s][p] === 0)).join("")).join("")}</tr>`).join("") +
+      `<tr class="tot"><td>Total</td>${["inside", "ring"].map((s) => ["before", "after"].map((p) => cell(tot(s, p))).join("")).join("")}</tr>
+      <tr class="dens"><td>Records per km²</td>${["inside", "ring"].map((s) => ["before", "after"].map((p) => `<td class="n">${dens(s, p)}</td>`).join("")).join("")}</tr></tbody>`;
+    const trunc = Object.entries(S.truncated).filter(([, n]) => n).map(([p, n]) => `${p}: first ${fmt(S.cap)} of ${fmt(n)}`);
+    $("bioNote").innerHTML = `Before = ${S.periods.before}; after = ${S.periods.after} (fire on ${S.fireDate}). The periods are not the same length and recording effort changes over time (more app users every year), so compare inside with the ring, not before with after alone. Zero cells are shaded. Ring = 0–2 km outside the official perimeter (light band on the map).
+      ${trunc.length ? `<b>Partial counts:</b> GBIF has more records in this area than were downloaded for the demo (${trunc.join("; ")}, in GBIF's default order, not random), so the numbers are a lower bound. ` : "Counts are complete for this area and period. "}
+      Only CC0 and CC BY records are used. <b>${fmt(S.ncTotal)} CC BY-NC records</b> in the same search box are left out of map and table because their non-commercial licence may not fit every reuse of this page. Map: ${fmt(S.points.length)} dots${S.points.length < S.totalPoints ? ` (largest of ${fmt(S.totalPoints)})` : ""}; records within about 30 m are merged into one dot. Fetched ${S.fetched}.`;
+    $("bioDs").innerHTML = `<ul>${S.datasets.map((d) => `<li>${esc(d.title)} — ${esc(d.publisher || "publisher not given")} · ${d.licence} · ${fmt(d.records)}</li>`).join("")}</ul>${S.otherDatasets ? `<p>…and ${S.otherDatasets} more datasets; full list with record counts in <code>data/gbif/${S.id}.json</code>.</p>` : ""}`;
+    $("bioFetched").textContent = S.fetched;
+  }
 
   function raster(fire, snap, colorOf) {
     const { x0, y0, w, h, b64 } = snap.crop, g = fire.grid;
@@ -92,6 +140,9 @@
     const pal = Object.fromEntries(Object.entries(CLS).map(([k, v]) => [k, [...hex(v.c), 185]]));
     raster(fire, snap, (k) => pal[k] || null).addTo(groups.dis);
 
+    // (5) small species records
+    speciesPanel(drawSpecies(fire));
+
     syncLayers();
     panel(fire, snap);
   }
@@ -99,7 +150,7 @@
   function syncLayers() {
     const dis = $("L_dis").checked;
     for (const [k, g] of Object.entries(groups)) {
-      const on = k === "dis" ? dis : k === "ann" ? $("L_ann").checked : !dis && $("L_" + k).checked;
+      const on = k === "dis" ? dis : k === "ann" || k === "bio" ? $("L_" + k).checked : !dis && $("L_" + k).checked;
       if (on) g.addTo(map); else map.removeLayer(g);
     }
     for (const k of ["off", "sat", "mod"]) $("L_" + k).disabled = dis;
@@ -132,6 +183,6 @@
     if (fit) { const s = fire.snaps[0], g = fire.grid, dLat = (g.north - g.south) / g.ny, dLon = (g.east - g.west) / g.nx;
       map.fitBounds(L.latLngBounds([[g.north - (s.crop.y0 + s.crop.h) * dLat, g.west + s.crop.x0 * dLon], [g.north - s.crop.y0 * dLat, g.west + (s.crop.x0 + s.crop.w) * dLon]]).extend(L.geoJSON(fire.perimeter).getBounds()).pad(0.05)); }
   }
-  for (const k of ["off", "sat", "mod", "ann", "dis"]) $("L_" + k).addEventListener("change", syncLayers);
+  for (const k of ["off", "sat", "mod", "ann", "dis", "bio"]) $("L_" + k).addEventListener("change", syncLayers);
   ui(true);
 })();
