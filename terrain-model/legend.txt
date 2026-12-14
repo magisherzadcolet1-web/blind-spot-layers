@@ -1,0 +1,29 @@
+MAQUETA TACTIL - Incendio de El Pont de Vilomara (Bages), 17-18/07/2022
+Blind Spot Layers - interfaz de anotacion tactil
+
+Archivo: pont_vilomara_2022_tactil.stl  (mm, origen = esquina SO inferior)
+Huella 180 x 180 mm; altura max 29.2 mm; zocalo 4.0 mm
+Escala horizontal 1:61,111 (11.0 km E-O x 10.14 km N-S)
+Exageracion vertical x2.5 (1 mm de altura = 24.4 m)
+Cotas del terreno en la maqueta: 155 m -> 736 m
+Encuadre WGS84: lat 41.67186..41.76314, lon 1.83531..1.96769
+Franja sur (14 mm): flecha norte + letra N a la izquierda, barra de 2 km (marcas 0-1-2 km) a la derecha.
+Surco = perimetro oficial (0,8 x 0,8 mm); 8 anillos grabados, 9 islas < 200 m omitidas.
+
+AGUJEROS PARA ALFILERES (diam 2 mm, ciegos)
+cod | lugar | lat | lon | X mm | Y mm | prof. mm | fuente
+A | El Pont de Vilomara (nucleo) | 41.70150 | 1.87261 | 50.7 | 67.9 | 5.0 | OSM Nominatim, nodo del pueblo
+B | Rocafort (nucleo) | 41.71556 | 1.93464 | 135.1 | 93.5 | 5.0 | OSM Nominatim, hamlet
+C | Meandro del Llobregat (curva cerrada al S del pueblo) | 41.68850 | 1.87200 | 49.9 | 44.3 | 4.4 | vertice del eje del rio, OSM way 284321072
+
+FUENTES Y LICENCIAS
+- Elevacion: teselas Terrarium (Mapzen/Tilezen joerd, AWS Open Data), rejilla de 30 m guardada en el repo
+  (validacion/datos/pv22_elev.f32). En Europa incluye EU-DEM: 'Produced using Copernicus data and information
+  funded by the European Union - EU-DEM layers'; ademas SRTM (NASA/USGS, dominio publico).
+- Perimetro: Generalitat de Catalunya, Dept. d'Agricultura / Agents Rurals, perimetros de incendios forestales
+  (datos abiertos con atribucion; licencia exacta por verificar).
+- Puntos de referencia: (c) OpenStreetMap contributors, ODbL.
+
+ESTIMACION DE IMPRESION (sin laminar, orientativa): PETG, capa 0,2 mm, 2 perimetros, relleno 15 %
+  volumen solido 411 cm3 -> ~165 g de filamento, ~8 h en A1/P1
+  Malla: 1,045,440 triangulos, estanca=True, degenerados=0

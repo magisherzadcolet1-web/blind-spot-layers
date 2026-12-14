@@ -163,3 +163,7 @@ validacion/*.md       original lab notes (Spanish)
   layers") via Terrarium/Tilezen elevation tiles; Esri Sentinel-2 Land Cover (Impact Observatory, Microsoft, Esri);
   Esri World Imagery and © OpenStreetMap contributors basemaps; NASA LANCE FIRMS; Generalitat de Catalunya fire
   perimeters; Servei Meteorològic de Catalunya.
+
+## Printable terrain model
+
+`terrain-model/` holds a tactile model of the 2022 Pont de Vilomara burn scar. It is 180 × 180 mm, with a vertical exaggeration of ×2.5. The official perimeter is engraved as a groove, and there are three pin holes for annotations (see `legend.txt`). `preview.png` is a render, not a photo. The STL is about 52 MB and is regenerated with `blender -b --python terrain-model/scripts/build_maqueta.py`. Elevation data: Copernicus EU-DEM / SRTM via Terrarium tiles. Perimeter: Generalitat de Catalunya. Landmarks: © OpenStreetMap contributors (ODbL).
