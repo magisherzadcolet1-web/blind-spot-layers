@@ -1,0 +1,37 @@
+{
+ "id": "per19",
+ "incendio": "El Perelló 2019",
+ "huella": "hull",
+ "ventanaMin": 240,
+ "foco": "satélite",
+ "pasadas": [
+  60,
+  120,
+  160,
+  170
+ ],
+ "puntos": 32,
+ "base": {
+  "forma": 0.683,
+  "errRitmo": 3.2911964864478267
+ },
+ "sinFiltrar": {
+  "formaMapa": 0.638,
+  "formaMediana": 0.58,
+  "errRitmoMediana": 3.2969473602883563
+ },
+ "filtrado": {
+  "formaMapa": 0.749,
+  "formaMediana": 0.723,
+  "errRitmoMediana": 3.148453360571655,
+  "giro": 17.7,
+  "velocidad": 0.76
+ },
+ "techo": 0.771,
+ "pace": [
+  [
+   18.3,
+   200
+  ]
+ ]
+}

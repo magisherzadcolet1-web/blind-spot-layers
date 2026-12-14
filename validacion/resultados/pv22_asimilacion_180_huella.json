@@ -1,0 +1,42 @@
+{
+ "incendio": "Pont de Vilomara",
+ "modo": "huella",
+ "N": 300,
+ "ventanaMin": 180,
+ "pasadasUsadas": [
+  67,
+  117,
+  150,
+  168
+ ],
+ "puntosUsados": 115,
+ "base": {
+  "forma": 0.486,
+  "ritmoHa": 382
+ },
+ "conjuntoSinFiltrar": {
+  "formaMapa": 0.558,
+  "formaMediana": 0.466,
+  "ritmoMediana": 708
+ },
+ "conjuntoFiltrado": {
+  "n": 30,
+  "formaMapa": 0.743,
+  "formaMediana": 0.727,
+  "ritmoMediana": 3928,
+  "giroMediana": 21.7,
+  "velocidadMediana": 3.19
+ },
+ "mejorPorSatelite": {
+  "forma": 0.684,
+  "giro": 44.2,
+  "velocidad": 2.85,
+  "ritmoHa": 4424
+ },
+ "techo_mejorPosible": 0.796,
+ "correlacionSateliteForma": 0.67,
+ "ritmoReal": {
+  "h": 4.53,
+  "ha": 977
+ }
+}

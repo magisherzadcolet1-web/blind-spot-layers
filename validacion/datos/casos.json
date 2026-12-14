@@ -1,0 +1,143 @@
+{
+ "pv22": {
+  "file": "pont_vilomara_2022.geojson",
+  "ign": null,
+  "pace": [
+   [
+    4.53,
+    977
+   ]
+  ],
+  "name": "Pont de Vilomara (calibración)"
+ },
+ "bal22": {
+  "file": "baldomar_2022.geojson",
+  "ign": [
+   41.91667,
+   1.01667
+  ],
+  "pace": [
+   [
+    7.5,
+    520
+   ]
+  ],
+  "name": "Baldomar (calibración)"
+ },
+ "cor22": {
+  "file": "corbera_2022.geojson",
+  "ign": [
+   41.1110824,
+   0.5320719
+  ],
+  "pace": [
+   [
+    6,
+    250
+   ]
+  ],
+  "name": "Corbera (calibración)"
+ },
+ "tor19": {
+  "file": "tor19.geojson",
+  "ign": null,
+  "pace": [
+   [
+    8,
+    3550
+   ],
+   [
+    20.3,
+    4000
+   ],
+   [
+    24.5,
+    5500
+   ]
+  ],
+  "name": "Torre de l'Espanyol 2019"
+ },
+ "per19": {
+  "file": "per19.geojson",
+  "ign": null,
+  "pace": [
+   [
+    18.3,
+    200
+   ]
+  ],
+  "name": "El Perelló 2019"
+ },
+ "scq21": {
+  "file": "scq21.geojson",
+  "ign": null,
+  "pace": [
+   [
+    6,
+    336
+   ],
+   [
+    7.3,
+    1000
+   ]
+  ],
+  "name": "Santa Coloma de Queralt 2021"
+ },
+ "lla21": {
+  "file": "lla21.geojson",
+  "ign": null,
+  "pace": [
+   [
+    8,
+    140
+   ],
+   [
+    25,
+    410
+   ]
+  ],
+  "name": "Llançà 2021"
+ },
+ "pbB23": {
+  "file": "pbB23.geojson",
+  "ign": null,
+  "pace": [
+   [
+    3.3,
+    150
+   ],
+   [
+    15.8,
+    433
+   ],
+   [
+    19.2,
+    500
+   ]
+  ],
+  "name": "Portbou agosto 2023"
+ },
+ "ciu24": {
+  "file": "ciu24.geojson",
+  "ign": null,
+  "pace": [
+   [
+    8,
+    209
+   ]
+  ],
+  "name": "Ciutadilla 2024"
+ },
+ "ros22": {
+  "file": "ros22.geojson",
+  "ign": null,
+  "pace": [
+   [
+    11,
+    392
+   ]
+  ],
+  "name": "Roses 2022 (noche, febrero)",
+  "tz": "+01:00"
+ }
+}

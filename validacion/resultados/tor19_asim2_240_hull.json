@@ -1,0 +1,44 @@
+{
+ "id": "tor19",
+ "incendio": "Torre de l'Espanyol 2019",
+ "huella": "hull",
+ "ventanaMin": 240,
+ "foco": "satélite",
+ "pasadas": [
+  40,
+  51,
+  101
+ ],
+ "puntos": 39,
+ "base": {
+  "forma": 0.501,
+  "errRitmo": 1.2588618278539607
+ },
+ "sinFiltrar": {
+  "formaMapa": 0.426,
+  "formaMediana": 0.374,
+  "errRitmoMediana": 1.3761457735272546
+ },
+ "filtrado": {
+  "formaMapa": 0.453,
+  "formaMediana": 0.458,
+  "errRitmoMediana": 0.5213425803664243,
+  "giro": 14.7,
+  "velocidad": 0.7
+ },
+ "techo": 0.77,
+ "pace": [
+  [
+   8,
+   3550
+  ],
+  [
+   20.3,
+   4000
+  ],
+  [
+   24.5,
+   5500
+  ]
+ ]
+}

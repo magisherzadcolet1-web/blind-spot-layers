@@ -1,0 +1,38 @@
+{
+ "id": "scq21",
+ "incendio": "Santa Coloma de Queralt 2021",
+ "huella": "hull",
+ "ventanaMin": 240,
+ "foco": "satélite",
+ "pasadas": [
+  60
+ ],
+ "puntos": 4,
+ "base": {
+  "forma": 0,
+  "errRitmo": 3.843956918265856
+ },
+ "sinFiltrar": {
+  "formaMapa": 0.329,
+  "formaMediana": 0,
+  "errRitmoMediana": 3.7659547940275653
+ },
+ "filtrado": {
+  "formaMapa": 0.216,
+  "formaMediana": 0,
+  "errRitmoMediana": 3.6936641796220115,
+  "giro": -1.4,
+  "velocidad": 0.75
+ },
+ "techo": 0.517,
+ "pace": [
+  [
+   6,
+   336
+  ],
+  [
+   7.3,
+   1000
+  ]
+ ]
+}

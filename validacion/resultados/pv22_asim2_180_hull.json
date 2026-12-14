@@ -1,0 +1,37 @@
+{
+ "id": "pv22",
+ "incendio": "Pont de Vilomara (calibración)",
+ "huella": "hull",
+ "ventanaMin": 180,
+ "foco": "satélite",
+ "pasadas": [
+  67,
+  117,
+  150,
+  168
+ ],
+ "puntos": 115,
+ "base": {
+  "forma": 0.728,
+  "errRitmo": 0.1973780441762683
+ },
+ "sinFiltrar": {
+  "formaMapa": 0.697,
+  "formaMediana": 0.62,
+  "errRitmoMediana": 1.1594977791787708
+ },
+ "filtrado": {
+  "formaMapa": 0.725,
+  "formaMediana": 0.729,
+  "errRitmoMediana": 0.6693241999654491,
+  "giro": 18,
+  "velocidad": 1.79
+ },
+ "techo": 0.77,
+ "pace": [
+  [
+   4.53,
+   977
+  ]
+ ]
+}

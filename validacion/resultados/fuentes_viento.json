@@ -1,0 +1,128 @@
+{
+ "meteo v1 (1 h corrida)": [
+  {
+   "forma": 0.473,
+   "ritmoHa": 370
+  },
+  {
+   "forma": 0.815,
+   "ritmoHa": 773
+  },
+  {
+   "forma": 0.522,
+   "ritmoHa": 2655
+  }
+ ],
+ "meteo corregida": [
+  {
+   "forma": 0.486,
+   "ritmoHa": 382
+  },
+  {
+   "forma": 0.79,
+   "ritmoHa": 570
+  },
+  {
+   "forma": 0.442,
+   "ritmoHa": 2686
+  }
+ ],
+ "corregida + relieve (canal 0,4)": [
+  {
+   "forma": 0.487,
+   "ritmoHa": 377
+  },
+  {
+   "forma": 0.8,
+   "ritmoHa": 512
+  },
+  {
+   "forma": 0.442,
+   "ritmoHa": 2672
+  }
+ ],
+ "corregida + relieve completo (0,7 + MicroMet 0,5)": [
+  {
+   "forma": 0.445,
+   "ritmoHa": 294
+  },
+  {
+   "forma": 0.835,
+   "ritmoHa": 460
+  },
+  {
+   "forma": 0.458,
+   "ritmoHa": 2826
+  }
+ ],
+ "dirección de estaciones": [
+  {
+   "forma": 0.512,
+   "ritmoHa": 379
+  },
+  {
+   "forma": 0.763,
+   "ritmoHa": 576
+  },
+  {
+   "forma": 0.29,
+   "ritmoHa": 2648
+  }
+ ],
+ "dirección y fuerza de estaciones": [
+  {
+   "forma": 0.299,
+   "ritmoHa": 116
+  },
+  {
+   "forma": 0.685,
+   "ritmoHa": 146
+  },
+  {
+   "forma": 0.381,
+   "ritmoHa": 479
+  }
+ ],
+ "modelo GFS": [
+  {
+   "forma": 0.536,
+   "ritmoHa": 299
+  },
+  {
+   "forma": 0.665,
+   "ritmoHa": 3063
+  },
+  {
+   "forma": 0.451,
+   "ritmoHa": 1964
+  }
+ ],
+ "modelo UKMO": [
+  {
+   "forma": 0.606,
+   "ritmoHa": 320
+  },
+  {
+   "forma": 0.64,
+   "ritmoHa": 51
+  },
+  {
+   "forma": 0.328,
+   "ritmoHa": 581
+  }
+ ],
+ "reanálisis ERA5": [
+  {
+   "forma": 0.354,
+   "ritmoHa": 128
+  },
+  {
+   "forma": 0.638,
+   "ritmoHa": 27
+  },
+  {
+   "forma": 0.421,
+   "ritmoHa": 405
+  }
+ ]
+}

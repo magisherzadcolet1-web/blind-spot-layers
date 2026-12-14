@@ -1,0 +1,148 @@
+<!doctype html>
+<html lang="es">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>Simulador de incendios</title>
+<link rel="stylesheet" href="https://cdnjs.cloudflare.com/ajax/libs/leaflet/1.9.4/leaflet.min.css">
+<style>
+:root{
+  --bg:#f4f1ec; --panel:#fffdf9; --ink:#1d1a16; --muted:#6d655b; --line:#e2dbd0;
+  --accent:#c2410c; --accent-ink:#fff; --ok:#15803d; --warn:#b45309; --chip:#f1ebe2;
+}
+@media (prefers-color-scheme: dark){ :root:not([data-theme="light"]){
+  --bg:#14120f; --panel:#1c1915; --ink:#efe9e1; --muted:#a39a8e; --line:#2f2a24;
+  --accent:#f97316; --accent-ink:#1a0f05; --ok:#4ade80; --warn:#fbbf24; --chip:#26221d;
+}}
+:root[data-theme="dark"]{
+  --bg:#14120f; --panel:#1c1915; --ink:#efe9e1; --muted:#a39a8e; --line:#2f2a24;
+  --accent:#f97316; --accent-ink:#1a0f05; --ok:#4ade80; --warn:#bfbf24; --chip:#26221d;
+}
+*{box-sizing:border-box}
+[hidden]{display:none!important}
+html,body{margin:0;height:100%;background:var(--bg);color:var(--ink);font:14px/1.45 system-ui,-apple-system,"Segoe UI",sans-serif}
+.app{display:grid;grid-template-columns:360px 1fr;height:100vh}
+aside{background:var(--panel);border-right:1px solid var(--line);overflow:auto;padding:16px;display:flex;flex-direction:column;gap:14px}
+h1{font-size:18px;margin:0}
+.sub{color:var(--muted);font-size:12.5px;margin-top:2px}
+section{border:1px solid var(--line);border-radius:10px;padding:12px}
+section h2{font-size:12px;text-transform:uppercase;letter-spacing:.06em;color:var(--muted);margin:0 0 8px}
+label{display:flex;justify-content:space-between;align-items:center;gap:8px;margin:6px 0;font-size:13px}
+input,select{font:inherit;color:var(--ink);background:var(--bg);border:1px solid var(--line);border-radius:6px;padding:4px 6px}
+input[type=number]{width:80px}
+button{font:inherit;border:0;border-radius:8px;padding:9px 12px;cursor:pointer;background:var(--chip);color:var(--ink)}
+button.primary{background:var(--accent);color:var(--accent-ink);font-weight:600;width:100%}
+button:disabled{opacity:.5;cursor:default}
+.row{display:flex;gap:8px;align-items:center}
+.status{font-size:12.5px;color:var(--muted);min-height:1.2em}
+.status.err{color:#dc2626}
+.stats{display:grid;grid-template-columns:1fr 1fr;gap:8px}
+.stat{background:var(--chip);border-radius:8px;padding:8px}
+.stat b{display:block;font-size:18px;font-variant-numeric:tabular-nums}
+.stat span{font-size:11.5px;color:var(--muted)}
+.wx{display:flex;gap:12px;align-items:center}
+.compass{width:64px;height:64px;flex:none}
+.wxt{font-size:13px;font-variant-numeric:tabular-nums}
+main{position:relative}
+#map{position:absolute;inset:0}
+.timebar{position:absolute;left:12px;right:12px;bottom:14px;z-index:500;background:var(--panel);border:1px solid var(--line);border-radius:10px;padding:8px 12px;display:flex;gap:10px;align-items:center;box-shadow:0 4px 14px rgba(0,0,0,.15)}
+.timebar input[type=range]{flex:1}
+.timebar .t{min-width:130px;font-variant-numeric:tabular-nums;font-size:13px}
+.legend{display:flex;gap:4px;align-items:center;font-size:11.5px;color:var(--muted)}
+.ramp{height:8px;flex:1;border-radius:4px;background:linear-gradient(90deg,#fde047,#f97316,#dc2626,#7f1d1d,#3b0764)}
+.hint{position:absolute;top:12px;left:50%;transform:translateX(-50%);z-index:500;background:var(--panel);border:1px solid var(--line);border-radius:999px;padding:6px 14px;font-size:13px;box-shadow:0 4px 14px rgba(0,0,0,.12)}
+.warn{font-size:11.5px;color:var(--muted);border-left:3px solid var(--warn);padding-left:8px}
+.fuels{display:grid;grid-template-columns:1fr 1fr;gap:2px 10px;font-size:12px}
+.fuels i{display:inline-block;width:10px;height:10px;border-radius:2px;margin-right:5px;vertical-align:-1px}
+@media (max-width:760px){
+  .app{grid-template-columns:1fr;grid-template-rows:55vh auto;height:auto}
+  main{order:-1;height:55vh}
+  aside{border-right:0}
+  .timebar{left:8px;right:8px;flex-wrap:wrap}
+}
+</style>
+</head>
+<body>
+<div class="app">
+  <aside>
+    <div>
+      <h1>🔥 Simulador de incendios</h1>
+      <div class="sub">Propagación con meteo, relieve y vegetación reales · v0.2.1</div>
+    </div>
+
+    <section>
+      <h2>1 · Punto de ignición</h2>
+      <div class="status" id="ignTxt">Haz clic en el mapa para colocar el foco.</div>
+      <label>Buscar lugar <input id="q" placeholder="p. ej. Montserrat" style="width:170px"></label>
+    </section>
+
+    <section>
+      <h2>2 · Condiciones</h2>
+      <label>Inicio <input type="datetime-local" id="start"></label>
+      <label>Horas a simular <input type="number" id="hours" min="1" max="72" value="12"></label>
+      <label>Tamaño de la zona
+        <select id="half">
+          <option value="3">6 × 6 km</option>
+          <option value="5" selected>10 × 10 km</option>
+          <option value="8">16 × 16 km</option>
+          <option value="12">24 × 24 km</option>
+        </select>
+      </label>
+      <label>Escenarios de incertidumbre
+        <select id="ens">
+          <option value="0">Ninguno</option>
+          <option value="20" selected>20</option>
+          <option value="50">50</option>
+        </select>
+      </label>
+      <button class="primary" id="run" disabled>Simular</button>
+      <div class="status" id="status"></div>
+    </section>
+
+    <section id="wxBox" hidden>
+      <h2>Meteo en la hora mostrada</h2>
+      <div class="wx">
+        <svg class="compass" viewBox="-32 -32 64 64" aria-label="Viento">
+          <circle r="30" fill="none" stroke="currentColor" stroke-opacity=".25"/>
+          <text y="-21" text-anchor="middle" font-size="8" fill="currentColor" opacity=".6">N</text>
+          <g id="arrow"><path d="M0,-22 L6,4 L0,0 L-6,4 Z" fill="var(--accent)"/><line y1="0" y2="20" stroke="var(--accent)" stroke-width="2"/></g>
+        </svg>
+        <div class="wxt" id="wxTxt"></div>
+      </div>
+    </section>
+
+    <section id="resBox" hidden>
+      <h2>Resultado</h2>
+      <div class="stats">
+        <div class="stat"><b id="sArea">–</b><span>hectáreas quemadas</span></div>
+        <div class="stat"><b id="sDist">–</b><span>km máx. desde el foco</span></div>
+        <div class="stat"><b id="sRos">–</b><span>km/h avance (última hora)</span></div>
+        <div class="stat"><b id="sProb">–</b><span>ha con prob. ≥ 50 %</span></div>
+      </div>
+      <label style="margin-top:10px">Capa <select id="layer">
+        <option value="arrival">Avance por horas</option>
+        <option value="prob">Probabilidad de quemarse</option>
+        <option value="fuel">Vegetación (combustible)</option>
+        <option value="none">Solo mapa</option>
+      </select></label>
+      <div class="fuels" id="fuelLegend" hidden></div>
+    </section>
+
+    <div class="warn"><b>Research prototype. NOT for operational or emergency use.</b> Prototipo de investigación. Comparado con 3 incendios de 2022: acierta más o menos hacia dónde va el fuego, pero no cuántas hectáreas habrá a una hora dada (no tiene en cuenta la extinción). Sin pavesas; viento uniforme en la zona; el resultado depende mucho del modelo meteorológico. <b>No usar para decisiones de emergencia.</b></div>
+  </aside>
+
+  <main>
+    <div id="map"></div>
+    <div class="hint" id="hint">Haz clic para colocar el foco del incendio</div>
+    <div class="timebar" id="timebar" hidden>
+      <button id="play">▶</button>
+      <input type="range" id="slider" min="0" max="12" step="0.25" value="0">
+      <div class="t" id="tLabel"></div>
+      <div class="legend" style="width:160px"><span>0 h</span><div class="ramp"></div><span id="legEnd">12 h</span></div>
+    </div>
+  </main>
+</div>
+<script src="https://cdnjs.cloudflare.com/ajax/libs/leaflet/1.9.4/leaflet.min.js"></script>
+<script type="module" src="app.js"></script>
+</body>
+</html>

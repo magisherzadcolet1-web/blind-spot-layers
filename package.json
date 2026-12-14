@@ -1,0 +1,16 @@
+{
+  "name": "blind-spot-layers",
+  "version": "0.2.1",
+  "private": true,
+  "description": "Experimental wildfire spread model and its validation against historical Catalan fires. Research/learning tool, NOT operational.",
+  "type": "module",
+  "license": "Apache-2.0",
+  "engines": { "node": ">=18" },
+  "scripts": {
+    "test": "node test_sim.mjs",
+    "serve": "node serve.mjs 4330",
+    "calibrate": "node validacion/tools/calibrar2.mjs",
+    "blind-test": "node validacion/tools/prueba_ciega2.mjs",
+    "satellite-new-fires": "node validacion/tools/asim2.mjs per19 240 hull 300"
+  }
+}

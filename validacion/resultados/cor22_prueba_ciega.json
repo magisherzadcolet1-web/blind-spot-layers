@@ -1,0 +1,59 @@
+{
+ "foco": [
+  41.10477,
+  0.49197
+ ],
+ "distanciaAlPuntoM": 3430,
+ "realHa": 375,
+ "parametros": {
+  "r0mul": 1,
+  "windK": 0.07,
+  "crown": 2,
+  "crownCrit": 8,
+  "cropR0": 0.5
+ },
+ "meteo": [
+  "15:00 13.5km/h de 171° HR13%",
+  "16:00 19.3km/h de 147° HR13%",
+  "17:00 28.6km/h de 149° HR40%",
+  "18:00 22.7km/h de 153° HR45%",
+  "19:00 21.5km/h de 140° HR51%",
+  "20:00 20.5km/h de 142° HR50%",
+  "21:00 17.6km/h de 149° HR54%",
+  "22:00 14.3km/h de 139° HR58%"
+ ],
+ "res": {
+  "v0.1": {
+   "a_las_21h": {
+    "h": 6,
+    "simHa": 4737,
+    "sorensen": 0.147,
+    "acierto": 1,
+    "sobra": 0.921
+   },
+   "forma_a_igual_area": {
+    "h": 2.01,
+    "simHa": 375,
+    "sorensen": 0.414,
+    "acierto": 0.414,
+    "sobra": 0.586
+   }
+  },
+  "calibrado (2 incendios)": {
+   "a_las_21h": {
+    "h": 6,
+    "simHa": 2686,
+    "sorensen": 0.245,
+    "acierto": 1,
+    "sobra": 0.86
+   },
+   "forma_a_igual_area": {
+    "h": 2.24,
+    "simHa": 375,
+    "sorensen": 0.442,
+    "acierto": 0.442,
+    "sobra": 0.558
+   }
+  }
+ }
+}

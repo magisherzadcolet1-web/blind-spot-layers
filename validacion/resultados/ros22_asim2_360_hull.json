@@ -1,0 +1,37 @@
+{
+ "id": "ros22",
+ "incendio": "Roses 2022 (noche, febrero)",
+ "huella": "hull",
+ "ventanaMin": 360,
+ "foco": "satélite",
+ "pasadas": [
+  242,
+  292,
+  299,
+  342
+ ],
+ "puntos": 114,
+ "base": {
+  "forma": 0.363,
+  "errRitmo": 1.4008561885473243
+ },
+ "sinFiltrar": {
+  "formaMapa": 0.354,
+  "formaMediana": 0.334,
+  "errRitmoMediana": 1.5253905983778207
+ },
+ "filtrado": {
+  "formaMapa": 0.327,
+  "formaMediana": 0.328,
+  "errRitmoMediana": 1.558681530811126,
+  "giro": 27.7,
+  "velocidad": 1.41
+ },
+ "techo": 0.46,
+ "pace": [
+  [
+   11,
+   392
+  ]
+ ]
+}

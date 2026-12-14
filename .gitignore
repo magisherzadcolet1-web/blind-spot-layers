@@ -1,0 +1,10 @@
+node_modules/
+*.ppm
+.env
+.env.*
+*.log.tmp
+# Raw downloads (see ATTRIBUTIONS.md / VALIDATION.md for how to get them)
+validacion/datos/raw/inc*/
+validacion/datos/raw/incendis.*
+validacion/datos/raw/inc22.zip
+validacion/datos/*_viento.json

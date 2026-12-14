@@ -1,0 +1,39 @@
+{
+ "incendio": "Corbera",
+ "modo": "precision",
+ "N": 300,
+ "ventanaMin": 720,
+ "pasadasUsadas": [
+  47
+ ],
+ "puntosUsados": 4,
+ "base": {
+  "forma": 0.442,
+  "ritmoHa": 2686
+ },
+ "conjuntoSinFiltrar": {
+  "formaMapa": 0.407,
+  "formaMediana": 0.386,
+  "ritmoMediana": 4579
+ },
+ "conjuntoFiltrado": {
+  "n": 30,
+  "formaMapa": 0.436,
+  "formaMediana": 0.426,
+  "ritmoMediana": 3351,
+  "giroMediana": -15.4,
+  "velocidadMediana": 1.27
+ },
+ "mejorPorSatelite": {
+  "forma": 0.149,
+  "giro": 42.5,
+  "velocidad": 0.85,
+  "ritmoHa": 950
+ },
+ "techo_mejorPosible": 0.587,
+ "correlacionSateliteForma": 0.12,
+ "ritmoReal": {
+  "h": 6,
+  "ha": 250
+ }
+}

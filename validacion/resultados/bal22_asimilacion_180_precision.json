@@ -1,0 +1,42 @@
+{
+ "incendio": "Baldomar",
+ "modo": "precision",
+ "N": 300,
+ "ventanaMin": 180,
+ "pasadasUsadas": [
+  67,
+  117,
+  156,
+  167
+ ],
+ "puntosUsados": 49,
+ "base": {
+  "forma": 0.79,
+  "ritmoHa": 570
+ },
+ "conjuntoSinFiltrar": {
+  "formaMapa": 0.712,
+  "formaMediana": 0.706,
+  "ritmoMediana": 986
+ },
+ "conjuntoFiltrado": {
+  "n": 30,
+  "formaMapa": 0.76,
+  "formaMediana": 0.745,
+  "ritmoMediana": 986,
+  "giroMediana": -6.9,
+  "velocidadMediana": 1.13
+ },
+ "mejorPorSatelite": {
+  "forma": 0.773,
+  "giro": -34.2,
+  "velocidad": 0.59,
+  "ritmoHa": 986
+ },
+ "techo_mejorPosible": 0.83,
+ "correlacionSateliteForma": 0.05,
+ "ritmoReal": {
+  "h": 7.5,
+  "ha": 520
+ }
+}

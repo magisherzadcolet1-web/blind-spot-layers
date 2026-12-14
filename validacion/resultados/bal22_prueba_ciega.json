@@ -1,0 +1,54 @@
+{
+ "foco": [
+  41.92132,
+  1.01152
+ ],
+ "distanciaAlPuebloM": 661,
+ "realHa": 2684,
+ "meteo": [
+  "13:00 10.4km/h de 214° HR9%",
+  "14:00 12.6km/h de 185° HR9%",
+  "15:00 11.5km/h de 219° HR8%",
+  "16:00 12.5km/h de 224° HR8%",
+  "17:00 16.2km/h de 201° HR9%",
+  "18:00 24km/h de 144° HR18%",
+  "19:00 14.5km/h de 138° HR16%",
+  "20:00 8.4km/h de 130° HR16%",
+  "21:00 9.6km/h de 77° HR16%",
+  "22:00 14.1km/h de 84° HR16%"
+ ],
+ "res": {
+  "v0.1 (sin calibrar)": {
+   "a_las_20h30": {
+    "h": 7.5,
+    "simHa": 4810,
+    "sorensen": 0.574,
+    "acierto": 0.801,
+    "sobra": 0.553
+   },
+   "forma_a_igual_area": {
+    "h": 5.6,
+    "simHa": 2684,
+    "sorensen": 0.423,
+    "acierto": 0.423,
+    "sobra": 0.577
+   }
+  },
+  "calibrado con Pont de Vilomara": {
+   "a_las_20h30": {
+    "h": 7.5,
+    "simHa": 7758,
+    "sorensen": 0.448,
+    "acierto": 0.872,
+    "sobra": 0.698
+   },
+   "forma_a_igual_area": {
+    "h": 5.03,
+    "simHa": 2684,
+    "sorensen": 0.269,
+    "acierto": 0.269,
+    "sobra": 0.731
+   }
+  }
+ }
+}

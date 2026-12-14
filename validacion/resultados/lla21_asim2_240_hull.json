@@ -1,0 +1,41 @@
+{
+ "id": "lla21",
+ "incendio": "Llançà 2021",
+ "huella": "hull",
+ "ventanaMin": 240,
+ "foco": "satélite",
+ "pasadas": [
+  30,
+  80,
+  130,
+  156
+ ],
+ "puntos": 30,
+ "base": {
+  "forma": 0.684,
+  "errRitmo": 2.7456750408724675
+ },
+ "sinFiltrar": {
+  "formaMapa": 0.698,
+  "formaMediana": 0.628,
+  "errRitmoMediana": 2.7456750408724675
+ },
+ "filtrado": {
+  "formaMapa": 0.677,
+  "formaMediana": 0.657,
+  "errRitmoMediana": 2.946044975748661,
+  "giro": 8.3,
+  "velocidad": 1.45
+ },
+ "techo": 0.696,
+ "pace": [
+  [
+   8,
+   140
+  ],
+  [
+   25,
+   410
+  ]
+ ]
+}

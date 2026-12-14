@@ -1,0 +1,31 @@
+<!doctype html>
+<html lang="es"><head><meta charset="utf-8"><title>Exportar datos de validación</title></head>
+<body style="font:14px system-ui;padding:16px">
+<pre id="log">Uso: exportar.html?id=nombre&lat=..&lon=..&half=6&cell=30&start=2022-07-17T13:00&hours=30&wlat=..&wlon=..</pre>
+<script type="module">
+import { fetchWeather, makeGridSpec, fetchElevation, fetchLandCover } from "./data.js";
+const q = new URLSearchParams(location.search);
+const log = (m) => (document.getElementById("log").textContent += "\n" + m);
+const save = (name, data) => fetch(`/save?dir=validacion&name=${encodeURIComponent(name)}`, { method: "POST", body: data }).then((r) => { if (!r.ok) throw new Error("save " + name); });
+async function run() {
+  const id = q.get("id"), lat = +q.get("lat"), lon = +q.get("lon");
+  const half = +(q.get("half") || 6), cell = +(q.get("cell") || 30), hours = +(q.get("hours") || 30);
+  const start = new Date(q.get("start"));
+  const wlat = +(q.get("wlat") || lat), wlon = +(q.get("wlon") || lon);
+  const spec = makeGridSpec(lat, lon, half, cell);
+  log(`malla ${spec.nx}x${spec.ny}, celda ${cell} m`);
+  const [wx, elev, lc] = await Promise.all([
+    fetchWeather(wlat, wlon, start, hours),
+    fetchElevation(spec),
+    fetchLandCover(spec, start.getFullYear() - 1),
+  ]);
+  log(`meteo ${wx.hours.length} h (${wx.source}), cobertura ${lc.year}, rellenado ${lc.filledPct.toFixed(1)} %`);
+  await save(`${id}_elev.f32`, elev.buffer);
+  await save(`${id}_fuel.u8`, lc.fuel.buffer);
+  await save(`${id}_meta.json`, JSON.stringify({ id, lat, lon, half, cell, spec, start: q.get("start"), weather: wx, landcoverYear: lc.year, filledPct: lc.filledPct }, null, 1));
+  log("GUARDADO");
+  window.__done = true;
+}
+run().catch((e) => { log("ERROR " + e.message); window.__done = "error"; });
+</script>
+</body></html>

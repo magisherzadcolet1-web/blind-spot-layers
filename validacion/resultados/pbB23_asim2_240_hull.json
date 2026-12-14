@@ -1,0 +1,34 @@
+{
+ "id": "pbB23",
+ "incendio": "Portbou agosto 2023",
+ "huella": "hull",
+ "ventanaMin": 240,
+ "foco": "satélite",
+ "pasadas": [],
+ "puntos": 0,
+ "base": {
+  "forma": 0.072,
+  "errRitmo": 1.952300330148212
+ },
+ "sinFiltrar": {
+  "formaMapa": 0.085,
+  "formaMediana": 0.08,
+  "errRitmoMediana": 2.044410135977783
+ },
+ "filtrado": null,
+ "techo": 0.206,
+ "pace": [
+  [
+   3.3,
+   150
+  ],
+  [
+   15.8,
+   433
+  ],
+  [
+   19.2,
+   500
+  ]
+ ]
+}

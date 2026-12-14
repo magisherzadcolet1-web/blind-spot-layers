@@ -1,0 +1,35 @@
+{
+ "id": "ciu24",
+ "incendio": "Ciutadilla 2024",
+ "huella": "hull",
+ "ventanaMin": 240,
+ "foco": "satélite",
+ "pasadas": [
+  158,
+  182
+ ],
+ "puntos": 11,
+ "base": {
+  "forma": 0.561,
+  "errRitmo": 1.1589554185755782
+ },
+ "sinFiltrar": {
+  "formaMapa": 0.527,
+  "formaMediana": 0.515,
+  "errRitmoMediana": 1.5684165359971245
+ },
+ "filtrado": {
+  "formaMapa": 0.546,
+  "formaMediana": 0.541,
+  "errRitmoMediana": 0.4747998015092285,
+  "giro": -25.1,
+  "velocidad": 0.37
+ },
+ "techo": 0.702,
+ "pace": [
+  [
+   8,
+   209
+  ]
+ ]
+}

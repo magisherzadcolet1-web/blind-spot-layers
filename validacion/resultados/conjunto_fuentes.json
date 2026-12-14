@@ -1,0 +1,80 @@
+{
+ "Pont de Vilomara": {
+  "5 fuentes": {
+   "alguno": {
+    "sorensen": 0.5,
+    "cubreReal": 0.61,
+    "haMapa": 2246
+   },
+   "mayoría": {
+    "sorensen": 0.52,
+    "cubreReal": 0.51,
+    "haMapa": 1555
+   }
+  },
+  "perturbado (5 miembros, media de 6 semillas)": {
+   "alguno": {
+    "sorensen": 0.44,
+    "cubreReal": 0.56,
+    "haMapa": 2426
+   },
+   "mayoría": {
+    "sorensen": 0.45,
+    "cubreReal": 0.45,
+    "haMapa": 1536
+   }
+  }
+ },
+ "Baldomar": {
+  "5 fuentes": {
+   "alguno": {
+    "sorensen": 0.69,
+    "cubreReal": 0.86,
+    "haMapa": 4002
+   },
+   "mayoría": {
+    "sorensen": 0.71,
+    "cubreReal": 0.69,
+    "haMapa": 2577
+   }
+  },
+  "perturbado (5 miembros, media de 6 semillas)": {
+   "alguno": {
+    "sorensen": 0.75,
+    "cubreReal": 0.91,
+    "haMapa": 3799
+   },
+   "mayoría": {
+    "sorensen": 0.79,
+    "cubreReal": 0.78,
+    "haMapa": 2648
+   }
+  }
+ },
+ "Corbera": {
+  "5 fuentes": {
+   "alguno": {
+    "sorensen": 0.37,
+    "cubreReal": 0.47,
+    "haMapa": 588
+   },
+   "mayoría": {
+    "sorensen": 0.42,
+    "cubreReal": 0.41,
+    "haMapa": 357
+   }
+  },
+  "perturbado (5 miembros, media de 6 semillas)": {
+   "alguno": {
+    "sorensen": 0.46,
+    "cubreReal": 0.5,
+    "haMapa": 448
+   },
+   "mayoría": {
+    "sorensen": 0.44,
+    "cubreReal": 0.43,
+    "haMapa": 372
+   }
+  }
+ }
+}

@@ -1,0 +1,51 @@
+pasadas (min tras el inicio): 67(23) 117(37) 150(15) 168(40) 623(8) 855(8) 905(10) 955(5) 1589(2)
+puntos dentro del perímetro final: 101 / 148
+huella a 67 min: 434 ha (23 puntos)
+huella a 117 min: 720 ha (60 puntos)
+huella a 150 min: 3046 ha (75 puntos)
+huella a 168 min: 3182 ha (115 puntos)
+huella a 623 min: 3606 ha (123 puntos)
+0/300 50/300 100/300 150/300 200/300 250/300 
+{
+ "incendio": "Pont de Vilomara",
+ "modo": "precision",
+ "N": 300,
+ "ventanaMin": 720,
+ "pasadasUsadas": [
+  67,
+  117,
+  150,
+  168,
+  623
+ ],
+ "puntosUsados": 123,
+ "base": {
+  "forma": 0.486,
+  "ritmoHa": 382
+ },
+ "conjuntoSinFiltrar": {
+  "formaMapa": 0.558,
+  "formaMediana": 0.466,
+  "ritmoMediana": 708
+ },
+ "conjuntoFiltrado": {
+  "n": 30,
+  "formaMapa": 0.735,
+  "formaMediana": 0.722,
+  "ritmoMediana": 3639,
+  "giroMediana": 27.7,
+  "velocidadMediana": 2.82
+ },
+ "mejorPorSatelite": {
+  "forma": 0.684,
+  "giro": 44.2,
+  "velocidad": 2.85,
+  "ritmoHa": 4424
+ },
+ "techo_mejorPosible": 0.796,
+ "correlacionSateliteForma": 0.82,
+ "ritmoReal": {
+  "h": 4.53,
+  "ha": 977
+ }
+}

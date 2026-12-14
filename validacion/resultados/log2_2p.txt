@@ -1,0 +1,47 @@
+pasadas (min tras el inicio): 36(4) 47(4) 504(1) 735(8) 785(9) 835(3) 1418(5) 1468(6)
+puntos dentro del perímetro final: 20 / 40
+huella a 36 min: 1025 ha (4 puntos)
+huella a 47 min: 1025 ha (8 puntos)
+huella a 504 min: 1297 ha (9 puntos)
+0/300 50/300 100/300 150/300 200/300 250/300 
+{
+ "incendio": "Corbera",
+ "modo": "precision",
+ "N": 300,
+ "ventanaMin": 720,
+ "pasadasUsadas": [
+  36,
+  47,
+  504
+ ],
+ "puntosUsados": 9,
+ "base": {
+  "forma": 0.442,
+  "ritmoHa": 2686
+ },
+ "conjuntoSinFiltrar": {
+  "formaMapa": 0.407,
+  "formaMediana": 0.386,
+  "ritmoMediana": 4579
+ },
+ "conjuntoFiltrado": {
+  "n": 30,
+  "formaMapa": 0.478,
+  "formaMediana": 0.474,
+  "ritmoMediana": 940,
+  "giroMediana": -29.6,
+  "velocidadMediana": 0.8
+ },
+ "mejorPorSatelite": {
+  "forma": 0.44,
+  "giro": -33.2,
+  "velocidad": 0.72,
+  "ritmoHa": 333
+ },
+ "techo_mejorPosible": 0.587,
+ "correlacionSateliteForma": 0.42,
+ "ritmoReal": {
+  "h": 6,
+  "ha": 250
+ }
+}
