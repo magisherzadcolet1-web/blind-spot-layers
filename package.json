@@ -11,6 +11,7 @@
     "serve": "node serve.mjs 4330",
     "calibrate": "node validacion/tools/calibrar2.mjs",
     "blind-test": "node validacion/tools/prueba_ciega2.mjs",
-    "satellite-new-fires": "node validacion/tools/asim2.mjs per19 240 hull 300"
+    "satellite-new-fires": "node validacion/tools/asim2.mjs per19 240 hull 300",
+    "blind-spots-data": "node validacion/tools/blind_spots_export.mjs"
   }
 }

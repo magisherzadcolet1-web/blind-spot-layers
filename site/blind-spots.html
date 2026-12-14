@@ -1,0 +1,87 @@
+<!doctype html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>Blind Spot Layers · official, satellite and model side by side</title>
+<meta name="description" content="Experimental demo: compare an official fire perimeter, NASA FIRMS satellite detections and a simple spread model for two 2022 Catalan wildfires. Not for operational use.">
+<link rel="stylesheet" href="https://cdnjs.cloudflare.com/ajax/libs/leaflet/1.9.4/leaflet.min.css">
+<link rel="stylesheet" href="blind-spots/style.css">
+</head>
+<body>
+<div class="banner" role="note">
+  <b>Experimental research demo. Not for operational use.</b>
+  Do not use it for emergencies, evacuations or any safety decision. The model's timing is wrong by large factors:
+  <a href="../VALIDATION.md">read VALIDATION.md</a>.
+</div>
+<div class="app">
+  <aside>
+    <header>
+      <h1>Blind Spot Layers</h1>
+      <p class="sub">Three ways of “seeing” the same fire, shown on top of each other, so that where they disagree is visible.</p>
+    </header>
+
+    <section>
+      <h2>Fire</h2>
+      <div class="seg" id="fireSel"></div>
+      <p class="small" id="fireInfo"></p>
+      <h2 class="mt">Time</h2>
+      <div class="seg" id="snapSel"></div>
+      <p class="small" id="snapInfo"></p>
+    </section>
+
+    <section>
+      <h2>Layers</h2>
+      <label class="lyr"><input type="checkbox" id="L_off" checked><i class="sw sw-off"></i><span><b>Official perimeter</b><br><small>Final burned area mapped after the fire (Generalitat de Catalunya). Not the extent at the selected hour.</small></span></label>
+      <label class="lyr"><input type="checkbox" id="L_sat" checked><i class="sw sw-sat"></i><span><b>Satellite hotspots (NASA FIRMS, VIIRS)</b><br><small>Each VIIRS detection means heat <em>somewhere inside</em> a pixel of about 375 m. It is not a burned-area map. Squares show the pixel footprint (approximate, not rotated); dots are pixel centres. Detections up to the selected time.</small></span></label>
+      <label class="lyr"><input type="checkbox" id="L_mod" checked><i class="sw sw-mod"></i><span><b>Model output (same time)</b><br><small>Cells burned by the simulator v0.2.1 (one run, calibrated parameters) by the selected time. White ring = ignition point used.</small></span></label>
+      <label class="lyr"><input type="checkbox" id="L_ann" checked><i class="sw sw-ann"></i><span><b>Annotations</b> <span class="tag">DEMO</span><br><small>One invented example note showing the format. <b>Example — not real community data.</b></small></span></label>
+      <label class="lyr"><input type="checkbox" id="L_dis"><i class="sw sw-dis"></i><span><b>Agreement map</b><br><small>Colours each 30 m cell by which sources include it (legend below). Hides the three layers above while on.</small></span></label>
+    </section>
+
+    <section>
+      <h2>Where they agree and disagree</h2>
+      <p class="small">Area on the 30 m model grid at the selected time. Official = final perimeter; satellite = union of VIIRS pixel footprints; model = simulated burned cells.</p>
+      <table class="agree" id="agreeTbl"></table>
+      <div class="totals" id="totals"></div>
+      <p class="small muted" id="agreeNote"></p>
+    </section>
+
+    <section>
+      <h2>Provenance: what kind of knowledge is each layer?</h2>
+      <dl class="prov">
+        <dt><span class="pk pk-me">Measured</span></dt>
+        <dd>Satellite thermal detections (VIIRS on Suomi-NPP and NOAA-20, via NASA FIRMS): a sensor saw heat in a pixel at a given time. Elevation (EU-DEM / SRTM via Terrarium tiles) is also a measurement, resampled to 30 m.</dd>
+        <dt><span class="pk pk-mo">Modelled</span></dt>
+        <dd>The simulated spread (this project's model, v0.2.1). The hourly weather that drives it (Open-Meteo historical forecast) is itself model output, not station data. Fuel classes come from a land-cover map produced by a machine-learning model (Esri / Impact Observatory Sentinel-2).</dd>
+        <dt><span class="pk pk-in">Interpreted</span></dt>
+        <dd>The official perimeter: drawn by people after the fire from field and image evidence. The pixel squares, the mapping of land cover to fuel types, the ignition point (snapped inside the final perimeter, so it uses the answer) and the agreement map are also interpretation choices made for this demo.</dd>
+        <dt><span class="pk pk-si">Situated knowledge</span></dt>
+        <dd>What residents, shepherds, farmers or volunteers saw on the ground. <b>This demo contains none.</b> The annotation layer only shows an invented example of the format.</dd>
+        <dt><span class="pk pk-sp">Speculative</span></dt>
+        <dd>Anything about what <em>would</em> happen in another fire. The model has no firefighting and no spotting, one wind for the whole area, and was tested on 10 fires in one region. Treat any forward-looking reading as speculation.</dd>
+      </dl>
+    </section>
+
+    <section class="attr">
+      <h2>Data and credits</h2>
+      <ul>
+        <li>Basemaps: Esri World Imagery (Source: Esri, Maxar, Earthstar Geographics, and the GIS User Community); © <a href="https://www.openstreetmap.org/copyright">OpenStreetMap contributors</a> (ODbL).</li>
+        <li>Fire perimeters: Generalitat de Catalunya, Departament d'Agricultura (official burned-area perimeters).</li>
+        <li>Active fire data: “We acknowledge the use of data and imagery from LANCE FIRMS operated by NASA's Earth Science Data and Information System (ESDIS) with funding provided by NASA Headquarters.”</li>
+        <li>Elevation: Terrarium tiles (Mapzen/Tilezen on AWS Open Data), including EU-DEM: “Produced using Copernicus data and information funded by the European Union - EU-DEM layers”, and SRTM.</li>
+        <li>Land cover: Esri Land Cover, Sentinel-2 10 m, © Impact Observatory, Microsoft and Esri (contains modified Copernicus Sentinel data).</li>
+        <li>Weather: <a href="https://open-meteo.com/">Open-Meteo</a> (CC BY 4.0), historical forecast API.</li>
+        <li>ERA5 (used in the repository's wind-source comparison, not on this page): “Contains modified Copernicus Climate Change Service information [2022].”</li>
+        <li>Map library: Leaflet (BSD-2-Clause). Full list and licence notes: <a href="../ATTRIBUTIONS.md">ATTRIBUTIONS.md</a>.</li>
+      </ul>
+    </section>
+    <p class="small muted foot">Data for this page are precomputed by <code>validacion/tools/blind_spots_export.mjs</code>. Static page, no server, no API keys.</p>
+  </aside>
+  <main><div id="map" aria-label="Map"></div></main>
+</div>
+<script src="https://cdnjs.cloudflare.com/ajax/libs/leaflet/1.9.4/leaflet.min.js"></script>
+<script src="blind-spots/data.js"></script>
+<script src="blind-spots/app.js"></script>
+</body>
+</html>

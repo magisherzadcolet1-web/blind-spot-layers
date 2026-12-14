@@ -47,6 +47,7 @@ npm run serve                 # web demo at http://127.0.0.1:4330 (needs interne
 npm run calibrate             # grid search on the 2 calibration fires (72 combinations, about 40 s)
 npm run blind-test            # applies the calibrated parameters to Corbera d'Ebre
 npm run satellite-new-fires   # satellite filtering on El Perelló 2019 (300 scenarios, about 35 s)
+npm run blind-spots-data      # rebuilds the data for the layer-comparison page site/blind-spots.html (< 1 s)
 ```
 
 Other experiments (run from the repository root):
@@ -81,6 +82,16 @@ Not included, and how to get them:
 - **A new case grid**: start `npm run serve`, then open `site/exportar.html` with parameters, for example
   `http://127.0.0.1:4330/exportar.html?id=pv22&lat=41.715&lon=1.895&half=7&cell=30&start=2022-07-17T13:00&hours=30&wlat=41.69&wlon=1.90`.
   It downloads the grid and weather and saves them into `validacion/datos/` through the local server.
+
+### Layer-comparison page
+
+`site/blind-spots.html` is a static page (no server code, no API keys) that overlays, for Pont de Vilomara 2022 and
+Corbera d'Ebre 2022, the official final perimeter, VIIRS satellite detections and the model output at the same hour,
+with an agreement map, the areas of each agree/disagree combination, a provenance panel and one clearly labelled
+*fictional* example annotation. Its data (`site/blind-spots/data.js`) are computed by
+`validacion/tools/blind_spots_export.mjs`. Serve the repository root with any static server and open
+`/site/blind-spots.html` (the links to VALIDATION.md and ATTRIBUTIONS.md are relative to the root). It needs internet
+only for the basemap tiles and Leaflet.
 
 ## How the model works (short)
 
